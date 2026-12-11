@@ -4,6 +4,8 @@
 Input : sources/openmagnetics/data/core_materials.ndjson  (Ferroxcube 3C95, bhCycle at 100 °C)
 Output: 3C95_virgin_curve_100C.tab  (H in A/m, B in T, tab separated, no header)
         3C95_virgin_curve_100C.png  (curve plotted over the datasheet loop)
+        3C95_virgin_curve_100C.html (interactive version for GitHub Pages, built
+                                     from page_template.html.tmpl with the data embedded)
 
 Method
   1. Split the 100 °C loop into its rising and falling branch at the loop tip (max H).
@@ -96,6 +98,20 @@ def main():
     ax.legend(loc="lower right", fontsize=8.5)
     plt.tight_layout()
     plt.savefig(HERE / "3C95_virgin_curve_100C.png")
+
+    # interactive page (GitHub Pages): same data, embedded as JSON
+    data = {
+        "virgin": [[round(float(h), 3), round(float(b), 5)] for h, b in zip(H, B)],
+        "rising": rising.round(5).tolist(),
+        "falling": falling.round(5).tolist(),
+        "midline": [[round(float(h), 3), round(float(b), 5)] for h, b in zip(Hm, Bm)],
+        "mu_i": MU_I,
+        "b_blend_end": B_BLEND_END,
+        "temperature": TEMPERATURE,
+    }
+    template = (HERE / "page_template.html.tmpl").read_text(encoding="utf-8")
+    (HERE / "3C95_virgin_curve_100C.html").write_text(
+        template.replace("/*__DATA__*/null", json.dumps(data).replace("<", "\\u003c")), encoding="utf-8")
     print(f"Wrote {len(H)} points, ending at H = {H[-1]:.3f} A/m, B = {B[-1]:.5f} T")
 
 

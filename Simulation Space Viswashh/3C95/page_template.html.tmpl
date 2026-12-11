@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3C95 Virgin B-H Curve, 100 °C</title>
+<meta name="description" content="Interactive virgin magnetization curve of Ferroxcube 3C95 MnZn ferrite at 100 °C, H in A/m and B in T, with the datasheet B-H loop, relative permeability and a point probe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical data sheet page for FEM material input
+   IDEA a datasheet figure you can probe: the curve is the page
+   PICTURE large B-H chart with the loop behind the virgin curve, permeability chart beside it
+   COLOUR white ground, near-black ink, one blue for the virgin curve, warm/cool pale tones for the loop
+   TYPE Inter throughout
+   LAYOUT title + key figures in one row, B-H chart wide with probe panel beside, then permeability and data */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14181c;--mute:#5d6670;--line:#e2e6ea;--panel:#f6f8fa;--accent:#1554a8;--rise:#8fb8e6;--fall:#ecb27a;--mid:#8a8f96;--mui:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1215;--ink:#e8ecef;--mute:#9aa4ad;--line:#262c32;--panel:#161b20;--accent:#6aa8ff;--rise:#3f6e9e;--fall:#9a6a3b;--mid:#7d848b;--mui:#ff7a6b}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0;max-width:72ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:22px 0 18px}
+.fig{border-top:2px solid var(--ink);padding-top:8px}
+.fig b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{font-size:13px;color:var(--mute)}
+.main{display:grid;gap:18px}
+@media(min-width:960px){.main{grid-template-columns:minmax(0,1fr) 300px}}
+.chart{width:100%;height:520px;border:1px solid var(--line)}
+.side{display:grid;gap:14px;align-content:start}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=number]{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.unit{font-size:14px;color:var(--mute);white-space:nowrap}
+.out{margin-top:12px;font-variant-numeric:tabular-nums;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.out dt{color:var(--mute)}.out dd{margin:0;font-weight:600}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{flex:1;font:inherit;font-size:14px;padding:8px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.links a{display:block;color:var(--accent);font-weight:600;text-decoration:none;padding:4px 0}
+.links a:hover{text-decoration:underline}
+.lower{display:grid;gap:18px;margin-top:22px}
+@media(min-width:960px){.lower{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chart2{width:100%;height:380px;border:1px solid var(--line)}
+.notes{font-size:15px}.notes ul{padding-left:20px;margin:6px 0}.notes li{margin:4px 0}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto;max-height:420px;overflow-y:auto;margin-top:10px}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 14px;border-bottom:1px solid var(--line);text-align:right}
+th{position:sticky;top:0;background:var(--bg);color:var(--mute);font-weight:600}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-top:10px}
+.src{font-size:13px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:600px){.chart{height:420px}.chart2{height:320px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>3C95 virgin B-H curve at 100 °C</h1>
+  <p class="sub">Ferroxcube 3C95 MnZn ferrite. Virgin magnetization curve estimated from the datasheet B-H loop, for use as a nonlinear B-H curve in FEM (Ansys Maxwell). H in A/m, B in T.</p>
+
+  <div class="figs" id="figs"></div>
+
+  <div class="main">
+    <div id="bh" class="chart" role="img" aria-label="B-H chart"></div>
+    <div class="side">
+      <div class="panel">
+        <label for="hIn">Probe the virgin curve at H</label>
+        <div class="row"><input type="number" id="hIn" min="0" step="1" value="50"><span class="unit">A/m</span></div>
+        <label for="bIn" style="margin-top:12px">or at B</label>
+        <div class="row"><input type="number" id="bIn" min="0" step="0.01" value=""><span class="unit">T</span></div>
+        <dl class="out" id="probe"></dl>
+      </div>
+      <div class="panel">
+        <label>H axis</label>
+        <div class="seg" id="scale"><button type="button" aria-pressed="true" data-v="linear">Linear</button><button type="button" aria-pressed="false" data-v="log">Log</button></div>
+        <p style="font-size:13px;color:var(--mute);margin:10px 0 0">Click legend entries to show or hide curves. Drag to zoom, double-click to reset.</p>
+      </div>
+      <div class="panel links">
+        <a href="3C95_virgin_curve_100C.tab" download>Download curve (.tab, H and B)</a>
+        <a href="3C95_virgin_curve_100C.png">Static plot (.png)</a>
+        <a href="https://github.com/Viswashhh/Magnetic-Material-Database/tree/main/Simulation%20Space%20Viswashh/3C95">Folder on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div>
+      <h2>Relative permeability along the virgin curve</h2>
+      <div id="mu" class="chart2" role="img" aria-label="Permeability chart"></div>
+    </div>
+    <div class="notes">
+      <h2>How the curve is built</h2>
+      <ul>
+        <li><b>Low field (to about 0.05 T):</b> follows the datasheet initial permeability at 100 °C, µ<sub>i</sub> ≈ <span id="muiTxt"></span>.</li>
+        <li><b>0.05 to <span id="bkTxt"></span> T:</b> blends into the midline of the datasheet loop and is kept inside the loop, so it never crosses the rising branch.</li>
+        <li><b>Above <span id="bkTxt2"></span> T:</b> follows the loop midline into saturation, ending at the loop tip.</li>
+      </ul>
+      <h2 style="margin-top:16px">Limits</h2>
+      <ul>
+        <li>The middle section is an estimate: the datasheet does not publish a virgin curve.</li>
+        <li>The curve stops at the loop tip. Beyond it Maxwell extrapolates on its own; the datasheet gives 0.41 T at 1200 A/m (100 °C).</li>
+        <li>Real cores vary by about ±20% in permeability between batches. In a gapped core this mostly shifts low-field permeability, not saturation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details>
+    <summary>All curve points</summary>
+    <button class="btn" type="button" id="copy">Copy as tab-separated text</button> <span id="copyMsg" class="unit"></span>
+    <div class="scroll"><table><thead><tr><th>#</th><th>H (A/m)</th><th>B (T)</th><th>µr = B/(µ0H)</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </details>
+
+  <p class="src">Source: OpenMagnetics MAS (Apache 2.0), Ferroxcube 3C95 <code>bhCycle</code> at 100 °C, digitized from the Ferroxcube datasheet; copy kept in this repository under <code>sources/openmagnetics</code>. Generated by <code>make_virgin_curve_3C95_100C.py</code>.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script>
+{
+const D = /*__DATA__*/null;
+const MU0 = 4e-7 * Math.PI;
+const V = D.virgin, Hv = V.map(p => p[0]), Bv = V.map(p => p[1]);
+const mur = (h, b) => h > 0 ? b / (MU0 * h) : D.mu_i;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (x, d) => Number(x).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+let xType = 'linear';
+
+function interp(x, xs, ys) {
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs[xs.length - 1]) return null;
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) {
+    const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + t * (ys[i] - ys[i - 1]);
+  }
+}
+
+// key figures
+const muV = V.slice(1).map(p => mur(p[0], p[1]));
+const iPk = muV.indexOf(Math.max(...muV));
+const tip = V[V.length - 1];
+document.getElementById('figs').innerHTML = [
+  [fmt(D.mu_i, 0), 'initial permeability µi'],
+  [fmt(muV[iPk], 0), 'peak µr, at ' + fmt(V[iPk + 1][1], 2) + ' T'],
+  [fmt(tip[1], 3) + ' T', 'B at loop tip, ' + fmt(tip[0], 0) + ' A/m'],
+  [String(V.length), 'curve points']
+].map(f => `<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('muiTxt').textContent = fmt(D.mu_i, 0);
+document.getElementById('bkTxt').textContent = fmt(D.b_blend_end, 2);
+document.getElementById('bkTxt2').textContent = fmt(D.b_blend_end, 2);
+
+// table
+document.getElementById('tbody').innerHTML = V.map((p, i) =>
+  `<tr><td>${i + 1}</td><td>${fmt(p[0], 3)}</td><td>${fmt(p[1], 5)}</td><td>${i ? fmt(mur(p[0], p[1]), 0) : '–'}</td></tr>`).join('');
+document.getElementById('copy').addEventListener('click', async () => {
+  const msg = document.getElementById('copyMsg');
+  try { await navigator.clipboard.writeText(V.map(p => p[0] + '\t' + p[1]).join('\n') + '\n'); msg.textContent = 'Copied.'; }
+  catch (e) { msg.textContent = 'Copy not allowed here; use the download link.'; }
+});
+
+function layout(xTitle, yTitle, extra) {
+  return Object.assign({
+    paper_bgcolor: css('--bg'), plot_bgcolor: css('--bg'),
+    font: {family: 'Inter, system-ui, sans-serif', size: 13, color: css('--ink')},
+    margin: {l: 64, r: 16, t: 12, b: 52},
+    xaxis: {title: {text: xTitle}, gridcolor: css('--line'), zerolinecolor: css('--mute'), linecolor: css('--mute'), ticks: 'outside'},
+    yaxis: {title: {text: yTitle}, gridcolor: css('--line'), zerolinecolor: css('--mute'), linecolor: css('--mute'), ticks: 'outside', rangemode: 'tozero'},
+    legend: window.innerWidth < 600 ? {orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', bgcolor: 'rgba(0,0,0,0)'} : {orientation: 'h', x: 0, y: -0.2, yanchor: 'top', bgcolor: 'rgba(0,0,0,0)'},
+    hovermode: 'closest', hoverlabel: {font: {family: 'Inter, system-ui, sans-serif'}}
+  }, extra || {});
+}
+const cfg = {responsive: true, displaylogo: false, toImageButtonOptions: {filename: '3C95_virgin_curve_100C', scale: 2},
+             modeBarButtonsToRemove: ['lasso2d', 'select2d']};
+
+function hoverPts(arr) { return {x: arr.map(p => p[0]), y: arr.map(p => p[1]), customdata: arr.map(p => mur(p[0], p[1]))}; }
+const hov = '%{fullData.name}<br>H = %{x:.2f} A/m<br>B = %{y:.4f} T<br>µr = %{customdata:,.0f}<extra></extra>';
+
+function drawBH(probe) {
+  const pos = a => a.filter(p => xType === 'linear' || p[0] > 0);
+  const hl = [0, 25].map(h => [h, MU0 * D.mu_i * h]);
+  const traces = [
+    Object.assign({name: 'rising branch (datasheet)', mode: 'lines+markers', line: {color: css('--rise'), width: 1.5}, marker: {size: 4}, hovertemplate: hov}, hoverPts(pos(D.rising))),
+    Object.assign({name: 'falling branch (datasheet)', mode: 'lines+markers', line: {color: css('--fall'), width: 1.5}, marker: {size: 4}, hovertemplate: hov}, hoverPts(pos(D.falling))),
+    Object.assign({name: 'loop midline', mode: 'lines', line: {color: css('--mid'), width: 1.5, dash: 'dot'}, hovertemplate: hov}, hoverPts(pos(D.midline))),
+    Object.assign({name: 'µi slope (' + fmt(D.mu_i, 0) + ')', mode: 'lines', line: {color: css('--mui'), width: 1.2, dash: 'dash'}, hoverinfo: 'skip'}, hoverPts(pos(hl))),
+    Object.assign({name: 'virgin curve', mode: 'lines+markers', line: {color: css('--accent'), width: 3}, marker: {size: 5}, hovertemplate: hov}, hoverPts(pos(V)))
+  ];
+  if (probe) traces.push({name: 'probe', x: [probe[0]], y: [probe[1]], mode: 'markers', showlegend: false,
+    marker: {size: 13, color: 'rgba(0,0,0,0)', line: {color: css('--ink'), width: 2}}, hoverinfo: 'skip'});
+  const xr = xType === 'log' ? {type: 'log', range: [Math.log10(1), Math.log10(300)]} : {type: 'linear', range: [-20, 260]};
+  const L = layout('H (A/m)', 'B (T)');
+  Object.assign(L.xaxis, xr); L.yaxis.range = [0, 0.43];
+  Plotly.react('bh', traces, L, cfg);
+}
+
+function drawMu(probe) {
+  const pts = V.slice(1);
+  const tr = [{name: 'µr along virgin curve', x: pts.map(p => p[1]), y: pts.map(p => mur(p[0], p[1])), customdata: pts.map(p => p[0]),
+    mode: 'lines+markers', line: {color: css('--accent'), width: 2.5}, marker: {size: 4},
+    hovertemplate: 'B = %{x:.4f} T<br>H = %{customdata:.2f} A/m<br>µr = %{y:,.0f}<extra></extra>'}];
+  if (probe && probe[0] > 0) tr.push({x: [probe[1]], y: [mur(probe[0], probe[1])], mode: 'markers', showlegend: false,
+    marker: {size: 12, color: 'rgba(0,0,0,0)', line: {color: css('--ink'), width: 2}}, hoverinfo: 'skip'});
+  const L = layout('B (T)', 'relative permeability µr = B / (µ0 H)', {showlegend: false});
+  L.xaxis.range = [0, 0.42];
+  Plotly.react('mu', tr, L, cfg);
+}
+
+let probe = null;
+function setProbe(from) {
+  const hIn = document.getElementById('hIn'), bIn = document.getElementById('bIn'), out = document.getElementById('probe');
+  let h, b;
+  if (from === 'B') { b = parseFloat(bIn.value); h = isFinite(b) && b >= 0 ? interp(b, Bv, Hv) : null; if (h != null) hIn.value = h.toFixed(2); }
+  else { h = parseFloat(hIn.value); b = isFinite(h) && h >= 0 ? interp(h, Hv, Bv) : null; if (b != null) bIn.value = b.toFixed(4); }
+  if (h == null || b == null) {
+    probe = null;
+    out.innerHTML = `<dt>Result</dt><dd>Outside the curve (0 to ${fmt(tip[0], 1)} A/m, 0 to ${fmt(tip[1], 4)} T)</dd>`;
+  } else {
+    probe = [h, b];
+    out.innerHTML = `<dt>H</dt><dd>${fmt(h, 2)} A/m</dd><dt>B</dt><dd>${fmt(b, 4)} T</dd><dt>µr</dt><dd>${h > 0 ? fmt(mur(h, b), 0) : fmt(D.mu_i, 0) + ' (µi)'}</dd>`;
+  }
+  drawBH(probe); drawMu(probe);
+}
+document.getElementById('hIn').addEventListener('input', () => setProbe('H'));
+document.getElementById('bIn').addEventListener('input', () => setProbe('B'));
+document.querySelectorAll('#scale button').forEach(btn => btn.addEventListener('click', () => {
+  xType = btn.dataset.v;
+  document.querySelectorAll('#scale button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  drawBH(probe);
+}));
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawBH(probe); drawMu(probe); });
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => drawBH(probe), 200); });
+setProbe('H');
+const bhEl = document.getElementById('bh');
+bhEl.on && bhEl.on('plotly_click', ev => {
+  const p = ev.points && ev.points[0]; if (!p || p.x < 0) return;
+  document.getElementById('hIn').value = (+p.x).toFixed(2); setProbe('H');
+});
+}
+</script>
+</body>
+</html>

@@ -14,7 +14,8 @@ Units everywhere: H in A/m, B in T. Curve files are tab separated, two columns
 |---|---|
 | `3C95/3C95_virgin_curve_100C.tab` | Virgin (initial) magnetization curve at 100 °C, 68 points, (0, 0) to the loop tip at 246.585 A/m, 0.40161 T |
 | `3C95/3C95_virgin_curve_100C.png` | The curve plotted over the datasheet B-H loop |
-| `3C95/make_virgin_curve_3C95_100C.py` | Rebuilds both files from `sources/openmagnetics` (needs numpy, matplotlib) |
+| `3C95/3C95_virgin_curve_100C.html` | Interactive plot: **[open on GitHub Pages](https://viswashhh.github.io/Magnetic-Material-Database/Simulation%20Space%20Viswashh/3C95/3C95_virgin_curve_100C.html)** |
+| `3C95/make_virgin_curve_3C95_100C.py` | Rebuilds the .tab, .png and .html from `sources/openmagnetics` (needs numpy, matplotlib) |
 
 Source: OpenMagnetics MAS, `bhCycle` of Ferroxcube 3C95 at 100 °C (digitized from the
 Ferroxcube datasheet), upstream commit `bb8391e`.
