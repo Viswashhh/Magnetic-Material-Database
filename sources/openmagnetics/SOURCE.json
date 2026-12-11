@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/OpenMagnetics/MAS",
+  "commit": "bb8391e36ba5e336873fc15aa54f18acd86d8d18",
+  "commit_date": "2026-12-07T17:21:47+01:00",
+  "retrieved_utc": "2026-12-11T11:34:55+00:00",
+  "license": "Apache-2.0",
+  "files": [
+    "bobbins.ndjson",
+    "core_materials.ndjson",
+    "core_shapes.ndjson",
+    "cores.ndjson",
+    "cores_stock.ndjson",
+    "insulation_materials.ndjson",
+    "wire_materials.ndjson",
+    "wires.ndjson"
+  ],
+  "not_included": {
+    "advanced_core_materials.ndjson": "Git LFS file, rerun with --with-lfs to fetch"
+  }
+}
