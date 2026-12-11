@@ -1,0 +1,8 @@
+figure,curve,range,mean_diff_pct,max_abs_diff_pct,slope_trial1,slope_trial2
+"Fig.4 Pv vs B, 100 C",100 kHz,0.0704-0.2912 T,-0.78,1.90,2.872,2.875
+"Fig.4 Pv vs B, 100 C",200 kHz,0.0442-0.1985 T,-0.75,1.97,2.865,2.869
+"Fig.4 Pv vs B, 100 C",400 kHz,0.0256-0.1009 T,-0.41,1.60,2.434,2.438
+Fig.5 Pv vs T,"100 kHz, 0.20 T",0.8-120.0 C,+0.10,0.56,,
+Fig.5 Pv vs T,"200 kHz, 0.10 T",1.0-119.6 C,+0.09,0.80,,
+Fig.5 Pv vs T,"400 kHz, 0.05 T",1.0-119.6 C,+0.10,1.39,,
+Fig.5 Pv vs T,"100 kHz, 0.10 T",1.2-118.9 C,+0.06,1.38,,

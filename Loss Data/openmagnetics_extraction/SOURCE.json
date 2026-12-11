@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/OpenMagnetics/MAS",
+  "commit": "bb8391e36ba5e336873fc15aa54f18acd86d8d18",
+  "commit_date": "2026-12-07T17:21:47+01:00",
+  "retrieved_utc": "2026-12-11T12:22:21+00:00",
+  "license": "Apache-2.0",
+  "copied_from": "scripts/*loss*.py (unmodified)",
+  "scripts": [
+    "audit-loss-identifiability.py",
+    "digitize-fair-rite-loss.py",
+    "digitize-huohyow-loss.py",
+    "digitize-tdg-powder-loss.py",
+    "extract-cosmo-loss.py",
+    "extract-dmegc-loss.py",
+    "extract-dmegc-tdk-huohyow-loss.py",
+    "extract-ferroxcube-loss-1518.py",
+    "extract-ferroxcube-loss.py",
+    "extract-jfe-loss.py",
+    "extract-proterial-loss.py",
+    "extract-samwha-loss.py",
+    "extract-samwha-proterial-mb-loss.py",
+    "extract-tdg-ferrite-loss.py",
+    "extract-tdk-loss-2026.py",
+    "extract-tdk-loss.py"
+  ]
+}

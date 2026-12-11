@@ -77,12 +77,25 @@ inventory. Commit the result with the upstream commit in the message, so any FEM
 report result can be traced back to the exact data version used.
 Requirements: Python 3.9+ and `git`; no Python packages.
 
+## Loss Data
+
+Core-loss data (Pv vs B, f, T) lives in its own section, [`Loss Data/`](Loss%20Data/),
+with its own per-folder licenses:
+
+- `Loss Data/paderborn/`: datasheet loss curves from Paderborn University's
+  materialdatabase (3C95, N49, N87, N95), GPL-3.0.
+- `Loss Data/openmagnetics_extraction/`: OpenMagnetics' loss-extraction scripts and
+  their output (3C95 so far), Apache-2.0.
+- `Loss Data/comparison/`: cross-checks between the two. For 3C95 they agree within 2%.
+
 ## Repository layout
 
 ```
 sources/openmagnetics/     unmodified upstream data, its LICENSE and SOURCE.json
 inventory/                 generated look-up tables (rebuildable from sources/)
 scripts/                   update and inventory scripts
+Loss Data/                 core-loss data, extraction scripts and cross-checks (own licenses)
+Simulation Space Viswashh/ processed curves for FEM (B-H curves, plots, interactive pages)
 ```
 
 ## License and attribution
