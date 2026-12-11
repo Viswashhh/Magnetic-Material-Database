@@ -3,9 +3,9 @@
 Ferroxcube datasheet figures.
 
   Trial 1: OpenMagnetics extraction script run on the 3C95 datasheet
-           (Loss Data/openmagnetics_extraction/output/3C95/3C95_points.json)
+           (Loss Data/3C95/openmagnetics_extraction/3C95_points.json)
   Trial 2: Paderborn University materialdatabase digitization
-           (Loss Data/paderborn/datasheet_curves/3C95/*.csv)
+           (Loss Data/3C95/paderborn/*.csv)
 
 Both contain Fig. 4 (Pv vs peak B at 100 °C; 100, 200, 400 kHz) and Fig. 5
 (Pv vs temperature for 100 kHz/0.1 T, 100 kHz/0.2 T, 200 kHz/0.1 T, 400 kHz/0.05 T).
@@ -24,10 +24,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-LOSS = HERE.parent.parent
-T1 = LOSS / "openmagnetics_extraction" / "output" / "3C95" / "3C95_points.json"
-T2B = LOSS / "paderborn" / "datasheet_curves" / "3C95" / "p_v_over_b_at_f_T.csv"
-T2T = LOSS / "paderborn" / "datasheet_curves" / "3C95" / "p_v_over_T_at_f_b.csv"
+MATERIAL = HERE.parent                      # Loss Data/3C95
+T1 = MATERIAL / "openmagnetics_extraction" / "3C95_points.json"
+T2B = MATERIAL / "paderborn" / "p_v_over_b_at_f_T.csv"
+T2T = MATERIAL / "paderborn" / "p_v_over_T_at_f_b.csv"
 
 FIG4_FREQS = (100e3, 200e3, 400e3)
 FIG5_PAIRS = ((100e3, 0.2), (200e3, 0.1), (400e3, 0.05), (100e3, 0.1))

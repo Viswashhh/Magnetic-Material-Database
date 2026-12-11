@@ -27,7 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = HERE.parents[2]   # <repo>/Simulation Space Viswashh/3C95/BH
 SRC = REPO / "sources" / "openmagnetics" / "data" / "core_materials.ndjson"
 
 MU0 = 4e-7 * np.pi

@@ -2,8 +2,8 @@
 
 | | Source | Files |
 |---|---|---|
-| Trial 1 | OpenMagnetics extraction script run on the Ferroxcube 3C95 datasheet (2015-10-02 edition) | `../../openmagnetics_extraction/output/3C95/` |
-| Trial 2 | Paderborn University digitization of the same datasheet figures | `../../paderborn/datasheet_curves/3C95/` |
+| Trial 1 | OpenMagnetics extraction script run on the Ferroxcube 3C95 datasheet (2015-10-02 edition) | `../openmagnetics_extraction/` |
+| Trial 2 | Paderborn University digitization of the same datasheet figures | `../paderborn/` |
 
 Run `python3 compare_3C95.py` (numpy, matplotlib) to rebuild `comparison_3C95.csv` and the plot.
 Difference = trial 2 / trial 1 − 1, on a common grid inside the range both cover.

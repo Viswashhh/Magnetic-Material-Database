@@ -80,13 +80,18 @@ Requirements: Python 3.9+ and `git`; no Python packages.
 ## Loss Data
 
 Core-loss data (Pv vs B, f, T) lives in its own section, [`Loss Data/`](Loss%20Data/),
-with its own per-folder licenses:
+organized by material, with its own per-folder licenses:
 
-- `Loss Data/paderborn/`: datasheet loss curves from Paderborn University's
+- `Loss Data/extraction_scripts/`: OpenMagnetics' generic loss-extraction scripts, Apache-2.0.
+- `Loss Data/<MATERIAL>/paderborn/`: datasheet loss curves from Paderborn University's
   materialdatabase (3C95, N49, N87, N95), GPL-3.0.
-- `Loss Data/openmagnetics_extraction/`: OpenMagnetics' loss-extraction scripts and
-  their output (3C95 so far), Apache-2.0.
-- `Loss Data/comparison/`: cross-checks between the two. For 3C95 they agree within 2%.
+- `Loss Data/<MATERIAL>/openmagnetics_extraction/`: our output from the extraction scripts (3C95 so far).
+- `Loss Data/<MATERIAL>/comparison/`: cross-checks between sources. For 3C95 they agree within 2%.
+
+## Simulation Space Viswashh
+
+Processed curves for FEM, one folder per material, each with `BH/` (B-H work) and
+`BP/` (B-P loss work): see [`Simulation Space Viswashh/`](Simulation%20Space%20Viswashh/).
 
 ## Repository layout
 

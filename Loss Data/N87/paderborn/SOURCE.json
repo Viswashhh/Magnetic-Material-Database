@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/upb-lea/materialdatabase",
+  "commit": "04fff8e98ae3ddb72809223c42e8c939ed1073bb",
+  "commit_date": "2026-08-27T13:35:09+02:00",
+  "retrieved_utc": "2026-12-11T12:22:21+00:00",
+  "license": "GPL-3.0",
+  "copied_from": "materialdatabase/data/datasheet_curves/N87/p_v_*.csv (unmodified)",
+  "files": [
+    "p_v_over_T_at_f_b.csv",
+    "p_v_over_b_at_f_T.csv",
+    "p_v_over_f_at_b_T.csv"
+  ]
+}
