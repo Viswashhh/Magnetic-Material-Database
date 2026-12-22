@@ -21,4 +21,5 @@ Curve files are tab separated, two columns, no header.
 
 | Material | BH | BP |
 |---|---|---|
+| [3C90](3C90/) (Ferroxcube) | [Virgin curve, 100 °C](3C90/BH/) · [interactive](https://viswashhh.github.io/Magnetic-Material-Database/Simulation%20Space%20Viswashh/3C90/BH/3C90_virgin_curve_100C.html) | [100 kHz, 100 °C (Steinmetz fit)](3C90/BP/) |
 | [3C95](3C95/) (Ferroxcube) | [Virgin curve, 100 °C](3C95/BH/) · [interactive](https://viswashhh.github.io/Magnetic-Material-Database/Simulation%20Space%20Viswashh/3C95/BH/3C95_virgin_curve_100C.html) | [100 kHz, 100 °C](3C95/BP/) |
