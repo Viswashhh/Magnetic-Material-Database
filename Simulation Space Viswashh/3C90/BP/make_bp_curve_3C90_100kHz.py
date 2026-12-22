@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build the 3C90 B-P (core loss vs peak flux density) curve at 100 kHz, 100 °C.
 
-Input : Loss Data/3C90/openmagnetics_steinmetz/3C90_Pv_vs_B_100kHz_100C_steinmetz.csv
-        (OpenMagnetics Steinmetz fit evaluated on a B grid; B in T, Pv in W/m³)
+Input : Loss Data/3C90/openmagnetics_extraction/3C90_Pv_vs_B_100C.csv
+        (datasheet Fig. 6, extracted with the OpenMagnetics script; B in T, Pv in W/m³)
 Output: 3C90_BP_100kHz_100C.tab  (B in T, Pv in kW/m³, tab separated, no header)
         3C90_BP_100kHz_100C.png  (log-log plot, B on the x axis)
 
-These are fitted values, not digitized datasheet points. Needs numpy and matplotlib.
+The datasheet draws the Pv-B figure only at 100 °C. Needs numpy and matplotlib.
 """
 import csv
 from pathlib import Path
@@ -19,7 +19,7 @@ from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]   # <repo>/Simulation Space Viswashh/3C90/BP
-SRC = REPO / "Loss Data" / "3C90" / "openmagnetics_steinmetz" / "3C90_Pv_vs_B_100kHz_100C_steinmetz.csv"
+SRC = REPO / "Loss Data" / "3C90" / "openmagnetics_extraction" / "3C90_Pv_vs_B_100C.csv"
 FREQ = 100e3
 
 
@@ -34,18 +34,18 @@ def main():
     beta = np.polyfit(np.log(B), np.log(P), 1)[0]
 
     fig, ax = plt.subplots(figsize=(8, 5.6), dpi=200)
-    ax.loglog(B, P, "-o", color="#1f6fb2", lw=2, ms=5, label="3C90, 100 kHz, 100 °C (OpenMagnetics Steinmetz fit)")
+    ax.loglog(B, P, "-o", color="#1f6fb2", lw=2, ms=5, label="3C90, 100 kHz, 100 °C (datasheet Fig. 6)")
     ax.set_xlabel("Peak flux density B (T)")
     ax.set_ylabel("Core loss density Pv (kW/m³)")
     ax.set_title("3C90 core loss vs peak flux density at 100 kHz, 100 °C")
     ax.set_xlim(0.05, 0.4)
-    ax.set_ylim(3, 2000)
+    ax.set_ylim(10, 1500)
     ax.grid(alpha=0.35, which="both")
     xt = [0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.4]
     ax.xaxis.set_major_locator(FixedLocator(xt))
     ax.xaxis.set_major_formatter(FixedFormatter([f"{x:g}" for x in xt]))
     ax.xaxis.set_minor_formatter(NullFormatter())
-    yt = [5, 10, 20, 50, 100, 200, 500, 1000]
+    yt = [10, 20, 50, 100, 200, 500, 1000]
     ax.yaxis.set_major_locator(FixedLocator(yt))
     ax.yaxis.set_major_formatter(FixedFormatter([str(y) for y in yt]))
     ax.yaxis.set_minor_formatter(NullFormatter())

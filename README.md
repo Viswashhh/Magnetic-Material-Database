@@ -85,7 +85,7 @@ organized by material, with its own per-folder licenses:
 - `Loss Data/extraction_scripts/`: OpenMagnetics' generic loss-extraction scripts, Apache-2.0.
 - `Loss Data/<MATERIAL>/paderborn/`: datasheet loss curves from Paderborn University's
   materialdatabase (3C95, N49, N87, N95), GPL-3.0.
-- `Loss Data/<MATERIAL>/openmagnetics_extraction/`: our output from the extraction scripts (3C95 so far).
+- `Loss Data/<MATERIAL>/openmagnetics_extraction/`: our output from the extraction scripts (3C95, 3C90).
 - `Loss Data/<MATERIAL>/openmagnetics_steinmetz/`: OpenMagnetics Steinmetz fits evaluated on a B grid (3C90).
 - `Loss Data/<MATERIAL>/comparison/`: cross-checks between sources. For 3C95 they agree within 2%.
 
